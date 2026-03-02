@@ -1,0 +1,236 @@
+/* 全局样式 */
+page {
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 页面容器 */
+.page-container {
+  height: 100%;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 背景渐变层（装饰用） */
+.bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  z-index: -1;
+}
+
+/* 登录注册卡片 */
+.login-card {
+  width: 100%;
+  max-width: 680rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  margin-top: 60rpx;
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 40rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 标签切换栏 */
+.tab-bar {
+  display: flex;
+  margin-bottom: 40rpx;
+  border-radius: 10rpx;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 32rpx;
+  color: #666666;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 登录方式切换 */
+.login-type-bar {
+  display: flex;
+  margin-bottom: 30rpx;
+  border-radius: 8rpx;
+  background: #f8f9fa;
+  overflow: hidden;
+}
+
+.type-item {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  transition: all 0.2s ease;
+}
+
+.type-item.active {
+  background: #667eea;
+  color: #ffffff;
+}
+
+/* 表单样式 */
+.panel {
+  margin-top: 10rpx;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: #f8f9fa;
+  border-radius: 10rpx;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-size: 26rpx;
+}
+
+/* 验证码输入项 */
+.code-item {
+  flex-direction: row;
+  align-items: center;
+}
+
+.code-input {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.code-btn {
+  width: 200rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0;
+  font-size: 26rpx;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 10rpx;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.code-btn[disabled] {
+  background: #d1d5db;
+  color: #6b7280;
+}
+
+/* 选择器样式 */
+.picker-item {
+  flex-direction: row;
+  align-items: center;
+}
+
+.picker-content {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: #f8f9fa;
+  border-radius: 10rpx;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+}
+
+/* 按钮样式 */
+.btn {
+  width: 100%;
+  font-size: 32rpx;
+  border-radius: 15rpx;
+  margin-top: 20rpx;
+  border: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.primary-btn {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.primary-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.2);
+}
+
+.register-btn {
+  margin-top: 40rpx;
+}
+
+/* 示例填充 */
+.helper-bar {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  background: #f5f7fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #555;
+  font-size: 26rpx;
+}
+
+.helper-btn {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10rpx;
+  padding: 10rpx 20rpx;
+  font-size: 26rpx;
+}

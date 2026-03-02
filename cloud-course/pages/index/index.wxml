@@ -1,0 +1,120 @@
+<view class="page-container">
+  <!-- 背景渐变层 -->
+  <view class="bg-layer"></view>
+  
+  <!-- 登录注册卡片 -->
+  <view class="login-card">
+    <!-- 标题 -->
+    <view class="card-title">用户登录/注册</view>
+    
+    <!-- 登录/注册标签切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+        登录
+      </view>
+      <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+        注册
+      </view>
+    </view>
+
+    <!-- 登录面板 -->
+    <view class="panel" wx:if="{{currentTab === 0}}">
+      <!-- 登录方式切换 -->
+      <view class="login-type-bar">
+        <view class="type-item {{loginType === 0 ? 'active' : ''}}" bindtap="switchLoginType" data-type="0">
+          账号密码登录
+        </view>
+        <view class="type-item {{loginType === 1 ? 'active' : ''}}" bindtap="switchLoginType" data-type="1">
+          手机号验证码登录
+        </view>
+      </view>
+
+      <!-- 账号密码登录表单 -->
+      <form bindsubmit="submitPwdLogin" wx:if="{{loginType === 0}}">
+        <view class="form-item">
+          <view class="input-label">账号</view>
+          <input class="form-input" name="username" placeholder="请输入账号" type="text" 
+                 value="{{loginForm.username}}" bindinput="handleLoginInput" data-key="username"/>
+        </view>
+        <view class="form-item">
+          <view class="input-label">密码</view>
+          <input class="form-input" name="password" placeholder="请输入密码" type="password" 
+                 value="{{loginForm.password}}" bindinput="handleLoginInput" data-key="password"/>
+        </view>
+        <button form-type="submit" class="btn primary-btn">登录</button>
+      </form>
+
+      <!-- 手机号验证码登录表单 -->
+      <form bindsubmit="submitMobileLogin" wx:if="{{loginType === 1}}">
+        <view class="form-item">
+          <view class="input-label">手机号</view>
+          <input class="form-input" name="mobile" placeholder="请输入手机号" type="number" 
+                 value="{{loginForm.mobile}}" bindinput="handleLoginInput" data-key="mobile"/>
+        </view>
+        <view class="form-item code-item">
+          <view class="input-label">验证码</view>
+          <input class="form-input code-input" name="code" placeholder="请输入验证码" type="number" 
+                 value="{{loginForm.code}}" bindinput="handleLoginInput" data-key="code"/>
+          <button class="code-btn" bindtap="sendLoginCode" disabled="{{codeCountDown > 0}}">
+            {{codeCountDown > 0 ? codeCountDown + 's后重新发送' : '获取验证码'}}
+          </button>
+        </view>
+        <button form-type="submit" class="btn primary-btn">登录</button>
+      </form>
+    </view>
+
+    <!-- 注册面板 -->
+    <view class="panel" wx:if="{{currentTab === 1}}">
+      <form bindsubmit="submitRegister">
+        <view class="form-item">
+          <view class="input-label">手机号</view>
+          <input class="form-input" name="mobile" placeholder="请输入手机号" type="number" 
+                 value="{{registerForm.mobile}}" bindinput="handleRegisterInput" data-key="mobile"/>
+        </view>
+        <view class="form-item code-item">
+          <view class="input-label">验证码</view>
+          <input class="form-input code-input" name="code" placeholder="请输入验证码" type="number" 
+                 value="{{registerForm.code}}" bindinput="handleRegisterInput" data-key="code"/>
+          <button class="code-btn" bindtap="sendRegisterCode" disabled="{{codeCountDown > 0}}">
+            {{codeCountDown > 0 ? codeCountDown + 's后重新发送' : '获取验证码'}}
+          </button>
+        </view>
+        <view class="form-item">
+          <view class="input-label">登录账号</view>
+          <input class="form-input" name="loginName" placeholder="请设置登录账号" type="text" 
+                 value="{{registerForm.loginName}}" bindinput="handleRegisterInput" data-key="loginName"/>
+        </view>
+        <view class="form-item">
+          <view class="input-label">登录密码</view>
+          <input class="form-input" name="password" placeholder="请设置6-16位密码" type="password" 
+                 value="{{registerForm.password}}" bindinput="handleRegisterInput" data-key="password"/>
+        </view>
+        <view class="form-item">
+          <view class="input-label">昵称</view>
+          <input class="form-input" name="nickname" placeholder="请输入您的昵称" type="text" 
+                 value="{{registerForm.nickname}}" bindinput="handleRegisterInput" data-key="nickname"/>
+        </view>
+        <view class="form-item picker-item">
+          <view class="input-label">性别</view>
+          <picker mode="selector" range="{{genderList}}" range-key="name" bindchange="handleGenderChange" value="{{registerForm.sex}}">
+            <view class="picker-content">
+              {{genderList[registerForm.sex].name}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <view class="input-label">备注</view>
+          <input class="form-input" name="remark" placeholder="选填：补充个人备注" type="text" 
+                 value="{{registerForm.remark}}" bindinput="handleRegisterInput" data-key="remark"/>
+        </view>
+        <button form-type="submit" class="btn primary-btn register-btn">完成注册</button>
+      </form>
+    </view>
+
+    <!-- 示例填充 -->
+    <view class="helper-bar">
+      <text class="helper-text">想快速体验？试试示例数据</text>
+      <button class="helper-btn" bindtap="fillDemoAccount">一键填充</button>
+    </view>
+  </view>
+</view>

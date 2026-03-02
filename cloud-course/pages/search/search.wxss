@@ -1,0 +1,320 @@
+/* 全局样式：优化基础配色和字体 */
+page {
+  background: linear-gradient(180deg, #f5f7ff 0%, #f8f9fa 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --ai-bg: #ffffff;
+  --ai-text: #333333;
+  --user-bg: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  --user-text: #ffffff;
+  --light-gray: #f5f7fa;
+  --border-gray: #e5e7eb;
+  --red: #ff4d4f;
+  --radius-sm: 8rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --shadow-sm: 0 2rpx 8rpx rgba(102, 126, 234, 0.08);
+  --shadow-md: 0 8rpx 24rpx rgba(102, 126, 234, 0.12);
+  --shadow-lg: 0 12rpx 32rpx rgba(102, 126, 234, 0.15);
+}
+
+
+/* 顶部装饰：更细腻的渐变和弧度 */
+.top-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  border-bottom-left-radius: 60rpx;
+  border-bottom-right-radius: 60rpx;
+  z-index: 1;
+  box-shadow: var(--shadow-md);
+}
+
+/* 对话卡片：双层阴影+内边距优化+圆角增大 */
+.chat-card {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24rpx 20rpx;
+  box-shadow: var(--shadow-md), 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 94vh;
+  overflow: hidden;
+}
+
+/* 卡片头部：优化间距和字体 */
+.card-header {
+  text-align: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 3rpx;
+}
+
+.header-line {
+  width: 90rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 2rpx;
+  margin: 12rpx auto 0;
+}
+
+/* 对话内容区域：优化背景和滚动体验 */
+.chat-content {
+  flex: 1;
+  padding: 16rpx 10rpx;
+  overflow-y: auto;
+  background-color: var(--light-gray);
+  border-radius: var(--radius-md);
+  margin-bottom: 16rpx;
+  /* 滚动条美化（小程序兼容） */
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+
+/* 对话项通用：优化间距和最大宽度 */
+.chat-item {
+  display: flex;
+  margin-bottom: 28rpx;
+  max-width: 85%;
+  align-items: flex-start;
+}
+
+/* AI消息项：左对齐 */
+.ai-item {
+  align-self: flex-start;
+}
+
+/* 用户消息项：右对齐 */
+.user-item {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* 头像：美化样式+hover动效 */
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin: 0 16rpx;
+  flex-shrink: 0;
+  border: 2rpx solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.avatar:active {
+  transform: scale(0.95);
+}
+
+.ai-avatar {
+  background-color: var(--light-gray);
+}
+
+.user-avatar {
+  background: var(--user-bg);
+}
+
+/* 消息内容：气泡样式美化 */
+.msg-content {
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-md);
+  max-width: calc(100% - 100rpx);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  line-height: 1.7;
+}
+
+/* AI消息气泡：白色背景+轻微边框+尖角 */
+.ai-msg {
+  background: var(--ai-bg);
+  border: 1px solid var(--border-gray);
+  border-top-left-radius: 8rpx;
+}
+
+.ai-msg::before {
+  content: '';
+  position: absolute;
+  left: -10rpx;
+  top: 20rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-right: 10rpx solid var(--border-gray);
+  border-bottom: 10rpx solid transparent;
+}
+
+.ai-msg::after {
+  content: '';
+  position: absolute;
+  left: -8rpx;
+  top: 20rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-right: 10rpx solid var(--ai-bg);
+  border-bottom: 10rpx solid transparent;
+}
+
+/* 用户消息气泡：渐变背景+尖角 */
+.user-msg {
+  background: var(--user-bg);
+  border-top-right-radius: 8rpx;
+}
+
+.user-msg::before {
+  content: '';
+  position: absolute;
+  right: -10rpx;
+  top: 20rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-left: 10rpx solid rgba(0,0,0,0.1);
+  border-bottom: 10rpx solid transparent;
+}
+
+.user-msg::after {
+  content: '';
+  position: absolute;
+  right: -8rpx;
+  top: 20rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-left: 10rpx solid var(--primary);
+  border-bottom: 10rpx solid transparent;
+}
+
+/* 消息文本：优化字体大小和行高 */
+.msg-text {
+  font-size: 28rpx;
+  color: var(--ai-text);
+}
+
+.user-msg .msg-text {
+  color: var(--user-text);
+}
+
+/* 输入区域外层：美化容器 */
+.input-wrapper {
+  background: var(--light-gray);
+  border-radius: var(--radius-md);
+  padding: 12rpx;
+  box-shadow: inset 0 1rpx 3rpx rgba(0,0,0,0.05);
+}
+
+/* 输入区域：优化布局 */
+.input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+}
+
+/* 输入框：增强质感+聚焦动效 */
+.chat-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--ai-text);
+  padding: 28rpx 24rpx;
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  min-height: 80rpx;
+  max-height: 200rpx;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 6rpx rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+.input-placeholder {
+  color: #999999;
+  font-size: 26rpx;
+}
+
+/* 发送按钮：增强渐变+hover动效+圆角优化 */
+.send-btn {
+  width: 60rpx;
+  font-size: 28rpx;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  color: var(--user-text);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.send-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.send-btn:not(:disabled):hover::before {
+  left: 100%;
+}
+
+.send-btn:disabled {
+  background: #f0f0f0;
+  color: #999999;
+  box-shadow: none;
+}
+
+.send-btn:not(:disabled):active {
+  transform: scale(0.96);
+  box-shadow: 0 2rpx 6rpx rgba(102, 126, 234, 0.2);
+}
+
+/* 加载动画：美化样式 */
+.loading-spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+  margin-right: 4rpx;
+  font-size: 24rpx;
+}
+
+@keyframes spin {
+  0% { transform: scale(0.8) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0.8) rotate(360deg); opacity: 0.7; }
+}
+
+/* 错误提示：美化样式 */
+.error-tip {
+  text-align: center;
+  color: var(--red);
+  font-size: 24rpx;
+  padding: 12rpx 0;
+  margin-top: 10rpx;
+  background: rgba(255, 77, 79, 0.05);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 77, 79, 0.1);
+}
+
+.error-icon {
+  margin-right: 8rpx;
+}

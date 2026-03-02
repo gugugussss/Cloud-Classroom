@@ -1,0 +1,97 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <text class="nav-title">精品课程</text>
+      <text class="nav-subtitle">发现优质课程</text>
+    </view>
+    <navigator url="/pages/my/my" class="my-course-btn">我的课程</navigator>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-container" wx:if="{{bannerList.length}}">
+    <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+      <swiper-item wx:for="{{bannerList}}" wx:key="index">
+        <image class="banner-img" src="{{item.bannerFileUrl}}" mode="aspectFill" bindtap="goCourseDetail" data-courseid="{{item.courseId}}"/>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 打折课程板块 -->
+  <view class="course-section discount-section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <text class="section-icon">🔥</text>
+        <text class="title-text">限时折扣课程</text>
+      </view>
+      <text class="more-btn" bindtap="loadMoreDiscount">更多 ></text>
+    </view>
+    <view class="discount-grid">
+      <view class="course-card discount-card" wx:for="{{discountCourseList}}" wx:key="courseId" bindtap="goCourseDetail" data-courseid="{{item.courseId}}">
+        <view class="course-cover-wrapper">
+          <image class="course-cover" src="{{item.coverFileUrl}}" mode="widthFix"/>
+          <view class="discount-badge">{{item.discountDesc}}</view>
+        </view>
+        <view class="course-info">
+          <text class="course-title">{{item.courseTitle}}</text>
+          <text class="course-subtitle">{{item.courseSubtitle}}</text>
+          <view class="price-wrap">
+            <text class="origin-price">¥{{item.coursePrice}}</text>
+            <text class="discount-price">¥{{item.discountPrice}}</text>
+          </view>
+          <view class="course-footer">
+            <view class="learn-count">
+              <text class="count-icon">👥</text>
+              <text>{{item.learningNum}}人学习</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学员专属课程板块 -->
+  <view class="course-section student-section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <text class="section-icon">⭐</text>
+        <text class="title-text">学员专属课程</text>
+      </view>
+      <text class="more-btn" bindtap="loadMoreStudent">更多 ></text>
+    </view>
+    <view class="course-grid">
+      <view class="course-card grid-card" wx:for="{{studentCourseList}}" wx:key="courseId" bindtap="goCourseDetail" data-courseid="{{item.courseId}}">
+        <view class="course-cover-wrapper">
+          <image class="course-cover" src="{{item.coverFileUrl}}" mode="aspectFill"/>
+          <view class="level-badge">{{item.courseLevel}}</view>
+          <view class="free-badge" wx:if="{{item.isFree === '1'}}">免费</view>
+        </view>
+        <view class="course-info">
+          <text class="course-title">{{item.courseTitle}}</text>
+          <text class="course-subtitle">{{item.courseSubtitle}}</text>
+          <view class="price-wrap">
+            <text class="free-tag" wx:if="{{item.isFree === '1'}}">免费</text>
+            <view wx:else class="price-info">
+              <text class="price-tag">¥{{item.isDiscount === '1' ? item.discountPrice : item.coursePrice}}</text>
+              <text class="old-price" wx:if="{{item.isDiscount === '1'}}">¥{{item.coursePrice}}</text>
+            </view>
+          </view>
+          <view class="course-footer">
+            <view class="learn-count">
+              <text class="count-icon">👥</text>
+              <text>{{item.learningNum}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分页加载 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <button class="load-btn" bindtap="loadMoreStudentCourse">加载更多</button>
+    </view>
+    <view class="no-more" wx:else>
+      <text>已加载全部课程</text>
+    </view>
+  </view>
+</view>

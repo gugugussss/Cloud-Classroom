@@ -1,0 +1,74 @@
+<view class="page-container">
+  <!-- 顶部渐变装饰（优化渐变范围） -->
+  <view class="top-decor"></view>
+  
+  <!-- 对话主卡片（增强质感） -->
+  <view class="chat-card">
+    <view class="card-header">
+      <text class="header-title">智谱AI对话</text>
+      <view class="header-line"></view>
+    </view>
+
+    <!-- 对话内容区域（优化滚动体验） -->
+    <scroll-view 
+      class="chat-content" 
+      scroll-y 
+      scroll-top="{{scrollTop}}"
+      refresher-enabled="true"
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="clearChat"
+      refresher-background="#f8f9fa"
+      refresher-default-style="black">
+      <!-- 欢迎语 -->
+      <view class="chat-item ai-item" wx:if="{{!chatList.length}}">
+        <image class="avatar ai-avatar" src="https://img.icons8.com/fluency/96/000000/robot.png" mode="aspectFill"/>
+        <view class="msg-content ai-msg">
+          <text class="msg-text">你好！我是智谱AI，有什么问题可以随时问我～</text>
+        </view>
+      </view>
+      <!-- 对话列表 -->
+      <view wx:for="{{chatList}}" wx:key="index">
+        <!-- 用户消息 -->
+        <view class="chat-item user-item" wx:if="{{item.role === 'user'}}">
+          <view class="msg-content user-msg">
+            <text class="msg-text">{{item.content}}</text>
+          </view>
+          <image class="avatar user-avatar" src="https://img.icons8.com/fluency/96/000000/user-male-circle.png" mode="aspectFill"/>
+        </view>
+        <!-- AI消息 -->
+        <view class="chat-item ai-item" wx:else>
+          <image class="avatar ai-avatar" src="https://img.icons8.com/fluency/96/000000/robot.png" mode="aspectFill"/>
+          <view class="msg-content ai-msg">
+            <text class="msg-text">{{item.content}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 输入+发送区域（优化布局和动效） -->
+    <view class="input-wrapper">
+      <view class="input-area">
+        <textarea 
+          class="chat-input" 
+          placeholder="请输入你的问题"
+          value="{{inputText}}"
+          bindinput="onInputChange"
+          bindconfirm="sendMsg"
+          placeholder-class="input-placeholder"
+          auto-height
+          maxlength="1000"></textarea>
+        <button class="send-btn" bindtap="sendMsg" disabled="{{isLoading}}">
+          <text wx:if="{{!isLoading}}">发送</text>
+          <text wx:else>
+            <text class="loading-spin">●</text> 思考中...
+          </text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 错误提示（美化样式） -->
+    <view class="error-tip" wx:if="{{errorMsg}}">
+      <text class="error-icon">⚠️</text> {{errorMsg}}
+    </view>
+  </view>
+</view>

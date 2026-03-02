@@ -1,0 +1,135 @@
+<view class="page-container">
+  <!-- 顶部装饰区 -->
+  <view class="top-decor"></view>
+  
+  <!-- 用户信息卡片 -->
+  <view class="user-info-card" wx:if="{{isLogin && userInfo.nickname}}">
+    <view class="user-header">
+      <view class="user-avatar">{{userInfo.nickname ? userInfo.nickname.charAt(0) : 'U'}}</view>
+      <view class="user-details">
+        <text class="user-name">{{userInfo.nickname || '未设置昵称'}}</text>
+        <text class="user-account">{{userInfo.loginName || userInfo.username || '未设置账号'}}</text>
+      </view>
+    </view>
+    <view class="user-info-list">
+      <view class="info-item">
+        <text class="info-label">手机号：</text>
+        <text class="info-value">{{userInfo.mobile || '未绑定'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{userInfo.sex !== undefined}}">
+        <text class="info-label">性别：</text>
+        <text class="info-value">{{userInfo.sex == 0 ? '男' : '女'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 表单卡片 -->
+  <view class="form-card">
+    <view class="card-title">
+      <text class="title-text">修改密码</text>
+      <view class="title-line"></view>
+    </view>
+    <view class="tip-bar">演示环境：验证码固定 123456，手机号格式需合法</view>
+
+    <!-- 密码组 -->
+    <view class="form-group">
+      <view class="group-label">密码验证</view>
+      <!-- 旧密码（type=password 输入隐藏） -->
+      <view class="form-item">
+        <text class="form-label">
+          <text class="label-icon">🔒</text>
+          旧密码
+        </text>
+        <input 
+          class="form-input" 
+          type="password" 
+          placeholder="请输入当前登录密码" 
+          value="{{formData.oldPassword}}"
+          bindinput="handleInput"
+          data-key="oldPassword"/>
+      </view>
+    </view>
+
+    <!-- 新密码组 -->
+    <view class="form-group">
+      <view class="group-label">设置新密码</view>
+      <!-- 新密码（type=password 输入隐藏） -->
+      <view class="form-item">
+        <text class="form-label">
+          <text class="label-icon">🆕</text>
+          新密码
+        </text>
+        <input 
+          class="form-input" 
+          type="password" 
+          placeholder="6-16位字母/数字组合" 
+          value="{{formData.newPassword}}"
+          bindinput="handleInput"
+          data-key="newPassword"/>
+        <text class="tips-text">建议使用字母+数字组合，提高安全性</text>
+      </view>
+
+      <!-- 确认新密码（type=password 输入隐藏） -->
+      <view class="form-item">
+        <text class="form-label">
+          <text class="label-icon">✅</text>
+          确认新密码
+        </text>
+        <input 
+          class="form-input" 
+          type="password" 
+          placeholder="再次输入新密码" 
+          value="{{formData.checkNewPassword}}"
+          bindinput="handleInput"
+          data-key="checkNewPassword"/>
+      </view>
+    </view>
+
+    <!-- 验证组 -->
+    <view class="form-group">
+      <view class="group-label">身份验证</view>
+      <!-- 手机号 -->
+      <view class="form-item">
+        <text class="form-label">
+          <text class="label-icon">📱</text>
+          绑定手机号
+        </text>
+        <input 
+          class="form-input" 
+          type="number" 
+          placeholder="请输入绑定的手机号" 
+          value="{{formData.mobile}}"
+          bindinput="handleInput"
+          data-key="mobile"/>
+      </view>
+
+      <!-- 验证码（修复模板字符串错误） -->
+      <view class="form-item code-item">
+        <text class="form-label">
+          <text class="label-icon">📨</text>
+          验证码
+        </text>
+        <view class="code-wrap">
+          <input 
+            class="form-input code-input" 
+            type="number" 
+            placeholder="请输入6位验证码" 
+            value="{{formData.code}}"
+            bindinput="handleInput"
+            data-key="code"/>
+          <button 
+            class="send-code-btn {{codeDisabled ? 'btn-disabled' : ''}}" 
+            bindtap="sendCode"
+            disabled="{{codeDisabled}}">
+            {{codeDisabled ? countdown + 's后重新发送' : codeText}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="submitChangePassword" loading="{{loading}}">
+      <text class="btn-text">确认修改密码</text>
+    </button>
+  </view>
+</view>
